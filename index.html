@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マルチメディアクイズ第一問</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>マルチメディアクイズ第一問</h1>
+        <p class="description">以下の空欄に答えをカタカナで入力してください。</p>
+        
+        <form id="quizForm">
+            <div class="input-group">
+                <label for="ans1">①</label>
+                <input type="text" id="ans1" name="ans1" placeholder="カタカナで入力" pattern="^[ァ-ンヴー]+$" title="全角カタカナで入力してください" required>
+            </div>
+            <div class="input-group">
+                <label for="ans2">②</label>
+                <input type="text" id="ans2" name="ans2" placeholder="カタカナで入力" pattern="^[ァ-ンヴー]+$" title="全角カタカナで入力してください" required>
+            </div>
+            <div class="input-group">
+                <label for="ans3">③</label>
+                <input type="text" id="ans3" name="ans3" placeholder="カタカナで入力" pattern="^[ァ-ンヴー]+$" title="全角カタカナで入力してください" required>
+            </div>
+            <button type="submit" class="btn">回答する</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const ans1 = document.getElementById('ans1').value.trim();
+            const ans2 = document.getElementById('ans2').value.trim();
+            const ans3 = document.getElementById('ans3').value.trim();
+
+            if (ans1 === 'ネッシー' && ans2 === 'ラッシー' && ans3 === 'ロッシー') {
+                window.location.href = 'correct.html';
+            } else {
+                window.location.href = 'incorrect.html';
+            }
+        });
+    </script>
+</body>
+</html>
